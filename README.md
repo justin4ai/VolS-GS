@@ -19,6 +19,25 @@
 
 VolS-GS reconstructs relightable objects from one-light-at-a-time (OLAT) captures and renders them under novel lighting and viewpoints. Rather than modeling subsurface scattering with a local kernel at each primitive, we use the spatial support of the Gaussian scene as the domain of a differentiable finite-volume transport solve, so that light entering the object at one location can emerge at another.
 
-## Code
+## 🚀 Code Release
 
-Code release coming soon.
+The following VolS-GS components are planned for release by the end of December 2026:
+
+- ⬜ Training code
+- ⬜ Rendering code
+- ⬜ Evaluation code
+
+Give this repo a ⭐ to stay in the loop as each item above goes public.
+
+## Citation
+
+If you find this work interesting, please consider citing our paper:
+
+```bibtex
+@article{ahn2026volsgs,
+  title   = {VolS-GS: Relightable Gaussian Splatting with Volumetric Subsurface Scattering},
+  author  = {Ahn, Junyeong and Choo, Jaegul},
+  journal = {arXiv preprint arXiv:2610.04007},
+  year    = {2026}
+}
+```
