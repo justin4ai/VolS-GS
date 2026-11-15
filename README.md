@@ -23,9 +23,10 @@ VolS-GS reconstructs relightable objects from one-light-at-a-time (OLAT) capture
 
 The following VolS-GS components are planned for release by the end of December 2026:
 
-- ⬜ Training code
-- ⬜ Rendering code
-- ⬜ Evaluation code
+- ⬜ Environment Setting
+- ⬜ Code Release
+- ⬜ Code Usage
+- ⬜ Dataset
 
 Give this repo a ⭐ to stay in the loop as each item above goes public.
 
