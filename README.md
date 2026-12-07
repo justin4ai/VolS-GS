@@ -23,12 +23,66 @@ VolS-GS reconstructs relightable objects from one-light-at-a-time (OLAT) capture
 
 The following VolS-GS components are planned for release by the end of December 2026:
 
-- ⬜ Environment Setting
-- ⬜ Code Release
-- ⬜ Code Usage
+- ✅ Environment Setting
+- ✅ Code Release
+- ✅ Code Usage
 - ⬜ Dataset
 
 Give this repo a ⭐ to stay in the loop as each item above goes public.
+
+## Installation
+
+Tested on Linux with Python 3.10, PyTorch 2.4.1 and CUDA 12.4.
+
+```bash
+git clone https://github.com/justin4ai/VolS-GS.git
+cd VolS-GS
+
+conda create -n vols-gs python=3.10
+conda activate vols-gs
+conda install -c nvidia/label/cuda-12.4.1 cuda-nvcc cuda-cudart-dev cuda-libraries-dev
+pip install torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cu124
+
+export CUDA_HOME=$CONDA_PREFIX
+pip install "setuptools<80" wheel ninja
+pip install --no-build-isolation -r requirements.txt
+```
+
+Some CUDA kernels are compiled the first time you train or render, so the first run takes a few extra minutes. Keep `CUDA_HOME` set when running the code.
+
+## Data
+
+Each scene is a folder of OLAT images with one point light per frame:
+
+```
+<scene>
+├── train/*.png
+├── test/*.png
+├── transforms_train.json
+├── transforms_test.json
+└── points3d.ply          # optional, random points are used if missing
+```
+
+Images are RGBA. The `transforms_*.json` files hold `camera_intrinsics` as `[cx, cy, fx, fy]` and a list of `frames`, each with `file_path` (without extension), `transform_matrix` (camera-to-world, Blender convention) and `pl_pos` (light position).
+
+## Usage
+
+The default arguments are the settings used in the paper.
+
+```bash
+# Training (60k iterations)
+python train.py -s <scene> -m <output>
+
+# Rendering the test views
+python render.py -m <output> --skip_train
+
+# PSNR, SSIM and LPIPS
+python metrics.py -m <output> --skip_train
+```
+
+- Add `--components` to `render.py` to also save the diffuse, specular, scattering and shadow images.
+- `render.py` precomputes the transfer basis on the first frame. The reported FPS excludes the first 20 frames.
+- To resume training, save checkpoints with `--checkpoint_iterations` and pass one to `--start_checkpoint`.
 
 ## Citation
 
@@ -42,3 +96,7 @@ If you find this work interesting, please consider citing our paper:
   year    = {2026}
 }
 ```
+
+## Acknowledgements
+
+This code builds on [3D Gaussian Splatting](https://github.com/graphdeco-inria/gaussian-splatting), [SSD-GS](https://github.com/irisfreesiri/SSD-GS) and [gsplat](https://github.com/nerfstudio-project/gsplat).
