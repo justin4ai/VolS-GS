@@ -7,7 +7,8 @@
 <sup>1</sup> KAIST AI
 <br/>
 <sub>† Corresponding author</sub>
-<br/><br/>
+
+<h3>ICLR 2027</h3>
 
 [![arXiv](https://img.shields.io/badge/arXiv-2610.04007-b31b1b.svg)](https://arxiv.org/abs/2610.04007)
 [![Page](https://img.shields.io/badge/Project-Homepage-blue.svg)](https://justin4ai.github.io/VolS-GS/)
